@@ -109,6 +109,25 @@ describe('UI + Data Integration', () => {
   });
 });
 
+describe('App Controller - missing DOM element', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '<div id="app"></div>';
+  });
+
+  it('should not throw when initApp is called without recipe-list element', () => {
+    expect(() => initApp()).not.toThrow();
+    expect(document.querySelector('.recipe-card')).toBeNull();
+  });
+
+  it('should not throw when handleSearch is called without recipe-list element', () => {
+    expect(() => handleSearch(['chicken'])).not.toThrow();
+  });
+
+  it('should not throw when handleFilterChange is called without recipe-list element', () => {
+    expect(() => handleFilterChange({ ingredients: [], cuisine: 'Mexican' })).not.toThrow();
+  });
+});
+
 describe('App Controller Integration', () => {
   beforeEach(() => {
     document.body.innerHTML = `
